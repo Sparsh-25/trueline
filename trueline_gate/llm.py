@@ -45,7 +45,7 @@ def chat(messages: list[dict], temperature: float = 0.0, max_tokens: int = 400,
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 data = json.loads(r.read().decode())
             return data["choices"][0]["message"]["content"]
-        except (TimeoutError, json.JSONDecodeError, OSError) as exc:
+        except (TimeoutError, KeyError, json.JSONDecodeError, OSError) as exc:
             last = exc
             if attempt < retries:
                 time.sleep(2 * (attempt + 1))
