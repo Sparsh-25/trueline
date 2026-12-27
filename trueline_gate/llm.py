@@ -48,7 +48,8 @@ def chat(messages: list[dict], temperature: float = 0.0, max_tokens: int = 400,
             return data["choices"][0]["message"]["content"]
         except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
             last = exc
-            time.sleep(2 * (attempt + 1))
+            if attempt < retries:
+                time.sleep(2 * (attempt + 1))
     raise LLMError(f"local model unreachable at {BASE_URL}: {last}. "
                    "Start llama-server or ollama, or set TRUELINE_LLM_URL.")
 

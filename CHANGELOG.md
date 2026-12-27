@@ -7,6 +7,10 @@ fixtures. A figure whose corpus is not one of those does not belong here.
 
 ## Unreleased
 
+### Retry backoff after the last attempt
+
+The client no longer sleeps after the final failed request, avoiding one unused retry delay. #63.
+
 ### Exclusions in the GitHub Action
 
 The action now accepts an `exclude` input with one pattern per line. Use the same
